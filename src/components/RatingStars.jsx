@@ -1,6 +1,14 @@
 import { Star } from 'lucide-react'
 
 export default function RatingStars({ rating, reviews, className = '', tone = 'dark' }) {
+  if (!rating) {
+    return (
+      <span className={`inline-flex items-center gap-1.5 ${className}`}>
+        <span className={`chip ${tone === 'dark' ? 'bg-ink-50 text-ink-500' : 'bg-white/10 text-white/70'}`}>New</span>
+        {reviews ? <span className={`text-xs ${tone === 'dark' ? 'text-ink-400' : 'text-white/60'}`}>({reviews})</span> : null}
+      </span>
+    )
+  }
   const base = tone === 'dark' ? 'text-ink-400' : 'text-white/30'
   const fill = 'text-jua-400'
   return (

@@ -33,13 +33,29 @@ shape a real backend response will slot into.
 
 ## Data model (future-API shaped)
 
-`src/data/listings.js` exports 55 listings over 10 counties / 12 categories. Each listing:
-`id, slug, name, category, county, town, address, phone, whatsapp, description, hours[7],
-rating, reviews, price, tags, gallery[4-5], logo{initials,color}, lat, lng, featured, verified`.
+`src/data/listings.js` exports the seed (55 listings over 10 counties / 12 categories) merged
+with whatever the Places importer has written to `src/data/imported.listings.json`. Each
+listing: `id, slug, source, name, category, county, town, address, phone, whatsapp,
+description, hours[7], rating, reviews, price, tags, gallery[3-6], logo{initials,color}, lat,
+lng, featured, verified` (imports add `placeId`).
 
 `featured` / `verified` are the extensible monetisation flags — nothing is paid for in this
-phase; they only drive placement and badges. Swapping seed data for the real Google Places
-import + claim-flow enrichment later is a one-file change.
+phase; they only drive placement and badges. Places imports start **unverified** — the badge
+is earned through the claim flow.
+
+### Google Places seed import
+
+```bash
+npm run import:places                                   # dry-run on the captured fixture
+GOOGLE_PLACES_API_KEY=… npm run import:places -- --live # real Text Search, county×category matrix
+```
+
+`scripts/import-places.mjs` walks query batches, `src/lib/placesAdapter.js` maps the Places
+shape onto the Saka schema (Google `periods` → Mon–Sun hours incl. 24 h & overnight, types +
+name keywords → category, `international_phone_number` → MSISDN with WhatsApp only for mobile
+numbers, photos → Places photo URLs with a key or the stock pool without), and
+`src/lib/validate.js` — the same contract the vitest suite runs — vets every record before it
+is written. Dropped records are reported with reasons.
 
 ## Component map
 
@@ -53,7 +69,8 @@ measured from the DOM when no surface is passed) · claim kit: `OtpStep`, `Hours
 Libs with tests: `lib/phone.js` (07xx/01xx/020 → `254…` MSISDN, `wa.me`, `tel:`),
 `lib/time.js` (overnight + 24h ranges, Nairobi timezone), `lib/color.js` (WCAG luminance),
 `lib/search.js` (tokenised relevance scoring + filters + sorts), `lib/claims.js`
-(merge/settle/validate for the claim lifecycle).
+(merge/settle/validate for the claim lifecycle), `lib/placesAdapter.js` + `lib/validate.js`
+(Places→Saka mapping and the shared dataset contract).
 
 ## Design
 
@@ -64,5 +81,6 @@ businesses and hours in the data.
 
 ## Out of scope (by design)
 
-Payments, Google Places integration, admin/moderation (the demo review queue stands in),
-real SMS. Routing uses `HashRouter` so deep links survive any static host/proxy.
+Payments, admin/moderation (the demo review queue stands in), real SMS. Live Places calls need
+an API key — the pipeline dry-runs against the captured fixture until then. Routing uses
+`HashRouter` so deep links survive any static host/proxy.

@@ -1,0 +1,358 @@
+[
+  {
+    "id": "imp-1l2vcyj",
+    "slug": "jua-breakfast-bar",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample001",
+    "name": "Jua Breakfast Bar",
+    "category": "cafes",
+    "county": "Nairobi",
+    "town": "Westlands",
+    "address": "Woodvale Grove, Westlands, Nairobi, Kenya",
+    "phone": "+254711402210",
+    "whatsapp": true,
+    "description": "Jua Breakfast Bar — added via the Google Places seed import in Westlands, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "07:00-19:00",
+      "07:00-19:00",
+      "07:00-19:00",
+      "07:00-19:00",
+      "07:00-19:00",
+      "07:00-19:00",
+      "07:00-19:00"
+    ],
+    "rating": 4.6,
+    "reviews": 189,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "cafe",
+      "food",
+      "point_of_interest"
+    ],
+    "gallery": [
+      "media/cafe-1.jpg",
+      "media/cafe-2.jpg",
+      "media/cafe-3.jpg"
+    ],
+    "logo": {
+      "initials": "JB",
+      "color": "#5A54D9"
+    },
+    "lat": -1.26612,
+    "lng": 36.80871
+  },
+  {
+    "id": "imp-1lcuyni",
+    "slug": "pesa-express-auto-clinic",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample002",
+    "name": "Pesa Express Auto Clinic",
+    "category": "auto",
+    "county": "Nairobi",
+    "town": "Westlands",
+    "address": "Muthangari Drive, Westlands, Nairobi, Kenya",
+    "phone": "+254728903441",
+    "whatsapp": true,
+    "description": "Pesa Express Auto Clinic — added via the Google Places seed import in Westlands, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "08:00-17:30",
+      "08:00-17:30",
+      "08:00-17:30",
+      "08:00-17:30",
+      "08:00-17:30",
+      "08:00-14:00",
+      null
+    ],
+    "rating": 4.4,
+    "reviews": 96,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "car_repair",
+      "point_of_interest",
+      "establishment"
+    ],
+    "gallery": [
+      "media/auto-5.jpg",
+      "media/auto-1.jpg",
+      "media/auto-2.jpg"
+    ],
+    "logo": {
+      "initials": "PE",
+      "color": "#5A54D9"
+    },
+    "lat": -1.26489,
+    "lng": 36.81034
+  },
+  {
+    "id": "imp-1lmukch",
+    "slug": "safari-sana-lodge",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample003",
+    "name": "Safari Sana Lodge",
+    "category": "hotels",
+    "county": "Nairobi",
+    "town": "CBD",
+    "address": "Haile Selassie Avenue, Nairobi CBD, Kenya",
+    "phone": "+254722610084",
+    "whatsapp": true,
+    "description": "Safari Sana Lodge — added via the Google Places seed import in CBD, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "00:00-24:00",
+      "00:00-24:00",
+      "00:00-24:00",
+      "00:00-24:00",
+      "00:00-24:00",
+      "00:00-24:00",
+      "00:00-24:00"
+    ],
+    "rating": 4.2,
+    "reviews": 412,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "lodging",
+      "point_of_interest",
+      "establishment"
+    ],
+    "gallery": [
+      "media/hotel-4.jpg",
+      "media/hotel-5.jpg",
+      "media/hotel-1.jpg",
+      "media/hotel-2.jpg"
+    ],
+    "logo": {
+      "initials": "SS",
+      "color": "#C4462B"
+    },
+    "lat": -1.28462,
+    "lng": 36.82011
+  },
+  {
+    "id": "imp-1lwu61g",
+    "slug": "nairobi-code-school",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample004",
+    "name": "Nairobi Code School",
+    "category": "education",
+    "county": "Nairobi",
+    "town": "CBD",
+    "address": "Monrovia Street, Nairobi CBD, Kenya",
+    "phone": "+254208004412",
+    "whatsapp": false,
+    "description": "Nairobi Code School — added via the Google Places seed import in CBD, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "08:00-17:00",
+      "08:00-17:00",
+      "08:00-17:00",
+      "08:00-17:00",
+      "08:00-17:00",
+      null,
+      null
+    ],
+    "rating": 4.7,
+    "reviews": 58,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "school",
+      "point_of_interest",
+      "establishment"
+    ],
+    "gallery": [
+      "media/edu-3.jpg",
+      "media/edu-4.jpg",
+      "media/edu-5.jpg",
+      "media/edu-1.jpg"
+    ],
+    "logo": {
+      "initials": "NC",
+      "color": "#0D4733"
+    },
+    "lat": -1.28705,
+    "lng": 36.81552
+  },
+  {
+    "id": "imp-1m6trqf",
+    "slug": "kilimani-greens-grocers",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample005",
+    "name": "Kilimani Greens Grocers",
+    "category": "retail",
+    "county": "Nairobi",
+    "town": "Kilimani",
+    "address": "Yaya Centre, Argwings Kodhek Road, Kilimani, Kenya",
+    "phone": null,
+    "whatsapp": false,
+    "description": "Kilimani Greens Grocers — added via the Google Places seed import in Kilimani, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00"
+    ],
+    "rating": 0,
+    "reviews": 0,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "store",
+      "food",
+      "point_of_interest"
+    ],
+    "gallery": [
+      "media/retail-2.jpg",
+      "media/retail-3.jpg",
+      "media/retail-4.jpg",
+      "media/retail-5.jpg"
+    ],
+    "logo": {
+      "initials": "KG",
+      "color": "#B06A05"
+    },
+    "lat": -1.29318,
+    "lng": 36.78522
+  },
+  {
+    "id": "imp-1mgtdfe",
+    "slug": "talia-hair-and-beauty",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample006",
+    "name": "Talia Hair & Beauty",
+    "category": "salons",
+    "county": "Nairobi",
+    "town": "Kilimani",
+    "address": "Adlife Plaza, Wood Avenue, Kilimani, Kenya",
+    "phone": "+254720118902",
+    "whatsapp": true,
+    "description": "Talia Hair & Beauty — added via the Google Places seed import in Kilimani, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      "09:00-19:00",
+      null
+    ],
+    "rating": 4.8,
+    "reviews": 143,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "beauty_salon",
+      "hair_care",
+      "point_of_interest"
+    ],
+    "gallery": [
+      "media/salon-1.jpg",
+      "media/salon-2.jpg",
+      "media/salon-3.jpg"
+    ],
+    "logo": {
+      "initials": "TH",
+      "color": "#0D4733"
+    },
+    "lat": -1.29102,
+    "lng": 36.78719
+  },
+  {
+    "id": "imp-1mqsz4d",
+    "slug": "mashinani-hardware",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample007",
+    "name": "Mashinani Hardware",
+    "category": "hardware",
+    "county": "Nairobi",
+    "town": "Embakasi",
+    "address": "Enterprise Road, Embakasi, Nairobi, Kenya",
+    "phone": "+254733402918",
+    "whatsapp": true,
+    "description": "Mashinani Hardware — added via the Google Places seed import in Embakasi, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "07:30-17:30",
+      "07:30-17:30",
+      "07:30-17:30",
+      "07:30-17:30",
+      "07:30-17:30",
+      "07:30-17:30",
+      null
+    ],
+    "rating": 4.1,
+    "reviews": 67,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "hardware_store",
+      "home_goods_store",
+      "point_of_interest"
+    ],
+    "gallery": [
+      "media/hardware-5.jpg",
+      "media/hardware-1.jpg",
+      "media/hardware-2.jpg"
+    ],
+    "logo": {
+      "initials": "MH",
+      "color": "#159A7A"
+    },
+    "lat": -1.31507,
+    "lng": 36.87221
+  },
+  {
+    "id": "imp-1ikyxps",
+    "slug": "lake-view-family-doctors",
+    "source": "places",
+    "placeId": "ChIJfix1a_WKLg0Rsample008",
+    "name": "Lake View Family Doctors",
+    "category": "health",
+    "county": "Nairobi",
+    "town": "Kileleshwa",
+    "address": "Hospital Road, Kileleshwa, Nairobi, Kenya",
+    "phone": "+254709220314",
+    "whatsapp": true,
+    "description": "Lake View Family Doctors — added via the Google Places seed import in Kileleshwa, Nairobi. The profile enriches when the owner claims it on Saka.ke.",
+    "hours": [
+      "08:00-20:00",
+      "08:00-20:00",
+      "08:00-20:00",
+      "08:00-20:00",
+      "08:00-20:00",
+      "09:00-13:00",
+      null
+    ],
+    "rating": 4.5,
+    "reviews": 231,
+    "featured": false,
+    "verified": false,
+    "price": 2,
+    "tags": [
+      "doctor",
+      "health",
+      "point_of_interest"
+    ],
+    "gallery": [
+      "media/health-5.jpg",
+      "media/health-1.jpg",
+      "media/health-2.jpg",
+      "media/health-3.jpg"
+    ],
+    "logo": {
+      "initials": "LV",
+      "color": "#C4462B"
+    },
+    "lat": -1.28233,
+    "lng": 36.78611
+  }
+]

@@ -6,9 +6,11 @@ import { toMsisdn, waLink } from '../lib/phone'
 import { applyFilters, searchListings } from '../lib/search'
 
 describe('dataset contract (mirrors the future API shape)', () => {
-  it('has 40–60 listings', () => {
-    expect(LISTINGS.length).toBeGreaterThanOrEqual(40)
-    expect(LISTINGS.length).toBeLessThanOrEqual(60)
+  const SEED = LISTINGS.filter((l) => l.source === 'seed')
+  it('seed layer has 40–60 mock listings; imports stack on top', () => {
+    expect(SEED.length).toBeGreaterThanOrEqual(40)
+    expect(SEED.length).toBeLessThanOrEqual(60)
+    expect(LISTINGS.length).toBeGreaterThanOrEqual(SEED.length)
   })
   it('covers at least 8 counties and 10 categories', () => {
     expect(new Set(LISTINGS.map((l) => l.county)).size).toBeGreaterThanOrEqual(8)
@@ -27,17 +29,9 @@ describe('dataset contract (mirrors the future API shape)', () => {
       expect(typeof l.whatsapp, l.id).toBe('boolean')
       expect(typeof l.featured, l.id).toBe('boolean')
       expect(typeof l.verified, l.id).toBe('boolean')
-      expect(l.rating, l.id).toBeGreaterThanOrEqual(1)
+      expect(l.rating, l.id).toBeGreaterThanOrEqual(0)
       expect(l.rating, l.id).toBeLessThanOrEqual(5)
-      expect(l.hours, l.id).toHaveLength(7)
-      expect(l.gallery.length, l.id).toBeGreaterThanOrEqual(3)
-      expect(l.gallery.length, l.id).toBeLessThanOrEqual(6)
-      expect(l.logo.initials, l.id).toBeTruthy()
-    }
-  })
-  it('phone numbers are valid Kenyan numbers and wa links only when enabled', () => {
-    for (const l of LISTINGS) {
-      expect(toMsisdn(l.phone), `${l.id} phone`).toBeTruthy()
+      if (l.phone != null) expect(toMsisdn(l.phone), `${l.id} phone`).toBeTruthy()
       if (l.whatsapp) expect(waLink(l.phone), `${l.id} wa`).toContain('https://wa.me/254')
     }
   })

@@ -21,6 +21,8 @@ const shots = [
   { name: 'results-desktop', path: '/#/results?county=Nairobi', vp: { width: 1280, height: 900 }, full: false },
   { name: 'listing-desktop', path: '/#/listing/savannah-flame-grill', vp: { width: 1280, height: 900 }, full: true },
   { name: 'listing-mobile', path: '/#/listing/bahari-beach-grill', vp: { width: 390, height: 844 }, full: true },
+  { name: 'imported-detail', path: '/#/listing/jua-breakfast-bar', vp: { width: 1280, height: 900 }, full: false },
+  { name: 'imported-new', path: '/#/listing/kilimani-greens-grocers', vp: { width: 1280, height: 900 }, full: false },
 ]
 
 const browser = await puppeteer.launch({

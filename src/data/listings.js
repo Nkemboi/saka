@@ -10,8 +10,9 @@
 import { categoryById } from './categories'
 import { townCoords } from './counties'
 import { strHash, pick, unitRand } from '../lib/hash'
+import imported from './imported.listings.json'
 
-const slugify = (s) =>
+export const slugify = (s) =>
   s
     .toLowerCase()
     .replace(/&/g, ' and ')
@@ -51,6 +52,7 @@ function L({ name, category, county, town, address, phone, whatsapp = true, desc
   return {
     id: `k-${String(n).padStart(3, '0')}`,
     slug: slugify(name),
+    source: 'seed',
     name,
     category,
     county,
@@ -73,7 +75,7 @@ function L({ name, category, county, town, address, phone, whatsapp = true, desc
   }
 }
 
-function initialsOf(name) {
+export function initialsOf(name) {
   const words = name
     .replace(/&/g, ' ')
     .split(/\s+/)
@@ -82,7 +84,7 @@ function initialsOf(name) {
   return (words[0][0] + words[1][0]).toUpperCase()
 }
 
-export const LISTINGS = [
+const SEED = [
   // ─── Nairobi ────────────────────────────────────────────────────────────
   L({
     name: 'Savannah Flame Grill', category: 'restaurants', county: 'Nairobi', town: 'Westlands',
@@ -488,6 +490,8 @@ export const LISTINGS = [
     tags: ['land law', 'succession', 'cooperatives'],
   }),
 ]
+
+export const LISTINGS = [...SEED, ...imported]
 
 export const listingBySlug = (slug) => LISTINGS.find((l) => l.slug === slug)
 export const listingById = (id) => LISTINGS.find((l) => l.id === id)

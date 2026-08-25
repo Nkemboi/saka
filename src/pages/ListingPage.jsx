@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
-  ArrowLeft, BadgeCheck, Clock, ExternalLink, MapPin, Phone, Sparkles, Store, Tags, UserRound,
+  ArrowLeft, BadgeCheck, Clock, ExternalLink, Globe, MapPin, Phone, Sparkles, Store, Tags, UserRound,
 } from 'lucide-react'
 import { categoryById } from '../data/categories'
 import { useDirectory } from '../store/DirectoryContext.jsx'
@@ -67,6 +67,11 @@ export default function ListingPage() {
                 {listing.claimed && (
                   <span className="chip bg-white/10 text-ink-200 ring-1 ring-white/15">
                     <UserRound className="h-3 w-3" /> Owner-managed
+                  </span>
+                )}
+                {listing.source === 'places' && !listing.claimed && (
+                  <span className="chip bg-white/10 text-ink-200 ring-1 ring-white/15">
+                    <Globe className="h-3 w-3" /> Places import
                   </span>
                 )}
               </div>
