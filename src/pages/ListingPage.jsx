@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
-  ArrowLeft, BadgeCheck, Clock, ExternalLink, MapPin, Phone, Sparkles, Store, Tags,
+  ArrowLeft, BadgeCheck, Clock, ExternalLink, MapPin, Phone, Sparkles, Store, Tags, UserRound,
 } from 'lucide-react'
-import { listingBySlug, LISTINGS } from '../data/listings'
 import { categoryById } from '../data/categories'
+import { useDirectory } from '../store/DirectoryContext.jsx'
 import { formatLocal, telLink } from '../lib/phone'
 import { hoursByDay, openState, nairobiNow } from '../lib/time'
 import BrandMark from '../components/BrandMark.jsx'
@@ -15,20 +15,19 @@ import GallerySection from '../components/GallerySection.jsx'
 import MapView from '../components/MapView.jsx'
 import ListingCard from '../components/ListingCard.jsx'
 import { PRICE_LABEL } from '../components/ListingCard.jsx'
-import { useClaim } from '../components/ClaimContext.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
 
 export default function ListingPage() {
   const { slug } = useParams()
-  const listing = listingBySlug(slug)
-  const claim = useClaim()
+  const { bySlug, listings } = useDirectory()
+  const listing = bySlug(slug)
 
   const similar = useMemo(() => {
     if (!listing) return []
-    return LISTINGS.filter(
-      (l) => l.id !== listing.id && (l.category === listing.category || l.county === listing.county),
-    ).slice(0, 3)
-  }, [listing])
+    return listings
+      .filter((l) => l.id !== listing.id && (l.category === listing.category || l.county === listing.county))
+      .slice(0, 3)
+  }, [listing, listings])
 
   if (!listing) return <NotFoundPage />
 
@@ -63,6 +62,11 @@ export default function ListingPage() {
                 {listing.featured && (
                   <span className="chip bg-jua-400 text-ink-900">
                     <Sparkles className="h-3 w-3" /> Featured
+                  </span>
+                )}
+                {listing.claimed && (
+                  <span className="chip bg-white/10 text-ink-200 ring-1 ring-white/15">
+                    <UserRound className="h-3 w-3" /> Owner-managed
                   </span>
                 )}
               </div>
@@ -186,9 +190,15 @@ export default function ListingPage() {
             <p className="mt-1 text-xs leading-relaxed text-ink-500">
               Claim this listing for free to manage photos, hours and your WhatsApp button.
             </p>
-            <button onClick={claim} className="btn-dark mt-3 w-full text-xs">
-              <Store className="h-3.5 w-3.5" /> Claim this listing
-            </button>
+            {listing.claimed ? (
+              <Link to="/owner" className="btn-dark mt-3 w-full text-xs">
+                <UserRound className="h-3.5 w-3.5" /> Managed — open dashboard
+              </Link>
+            ) : (
+              <Link to={`/claim/${listing.slug}`} className="btn-dark mt-3 w-full text-xs">
+                <Store className="h-3.5 w-3.5" /> Claim this listing
+              </Link>
+            )}
           </section>
         </aside>
       </div>

@@ -104,5 +104,42 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
   await page.close()
 }
 
+// 5. claim flow E2E: verify → enrich → submit → dashboard → approve
+{
+  const page = await browser.newPage()
+  await page.setViewport({ width: 1280, height: 900 })
+  await page.goto(BASE + '/#/claim/savannah-flame-grill', { waitUntil: 'load' })
+  await sleep(1800)
+  await page.screenshot({ path: `${OUT}/claim-verify.png` })
+  await page.type('input[placeholder="e.g. Wanjiku Kamau"]', 'Amina Noor')
+  await page.type('input[placeholder="07XX XXX XXX"]', '0722000111')
+  const clickBtn = async (text) => {
+    const handle = await page.evaluateHandle(
+      (t) => [...document.querySelectorAll('button')].find((b) => b.textContent.includes(t)),
+      text,
+    )
+    await handle.asElement().click()
+  }
+  await clickBtn('Send verification code')
+  await sleep(500)
+  const code = await page.evaluate(() => document.body.innerText.match(/code:\s*(\d{4})/)?.[1])
+  console.log('demo otp:', code)
+  await page.type('input[placeholder="••••"]', code || '0000')
+  await page.screenshot({ path: `${OUT}/claim-otp.png` })
+  await clickBtn('Verify & continue')
+  await sleep(700)
+  await page.screenshot({ path: `${OUT}/claim-enrich.png`, fullPage: true })
+  await clickBtn('Submit for review')
+  await sleep(700)
+  await page.screenshot({ path: `${OUT}/claim-done.png` })
+  await page.goto(BASE + '/#/owner', { waitUntil: 'load' })
+  await sleep(900)
+  await page.screenshot({ path: `${OUT}/owner-pending.png` })
+  await clickBtn('Fast-forward review (demo)')
+  await sleep(600)
+  await page.screenshot({ path: `${OUT}/owner-verified.png` })
+  await page.close()
+}
+
 await browser.close()
 console.log('done')

@@ -1,22 +1,21 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, MapPin, Sparkles, Store, X } from 'lucide-react'
-import { LISTINGS } from '../data/listings'
 import { CATEGORIES, categoryById } from '../data/categories'
 import { COUNTIES } from '../data/counties'
+import { useDirectory } from '../store/DirectoryContext.jsx'
 import FilterBar from '../components/FilterBar.jsx'
 import MapView from '../components/MapView.jsx'
 import ListingCard from '../components/ListingCard.jsx'
 import BrandMark from '../components/BrandMark.jsx'
 import CategoryIcon from '../components/CategoryIcon.jsx'
 import RatingStars from '../components/RatingStars.jsx'
-import { useClaim } from '../components/ClaimContext.jsx'
 
 const POPULAR = ['nyama choma', 'barber', 'coffee', 'hardware', 'beach hotel']
 
 export default function HomePage() {
   const navigate = useNavigate()
-  const claim = useClaim()
+  const { listings } = useDirectory()
   const [filters, setFilters] = useState({ category: '', county: '', town: '', q: '' })
   const [selected, setSelected] = useState(null)
 
@@ -35,17 +34,17 @@ export default function HomePage() {
     if (submit) navigate(`/results?${toParams(rest)}`)
   }
 
-  const featured = useMemo(() => LISTINGS.filter((l) => l.featured), [])
+  const featured = useMemo(() => listings.filter((l) => l.featured), [listings])
   const countyCounts = useMemo(() => {
     const m = {}
-    for (const l of LISTINGS) m[l.county] = (m[l.county] || 0) + 1
+    for (const l of listings) m[l.county] = (m[l.county] || 0) + 1
     return m
-  }, [])
+  }, [listings])
   const catCounts = useMemo(() => {
     const m = {}
-    for (const l of LISTINGS) m[l.category] = (m[l.category] || 0) + 1
+    for (const l of listings) m[l.category] = (m[l.category] || 0) + 1
     return m
-  }, [])
+  }, [listings])
 
   return (
     <>
@@ -105,7 +104,7 @@ export default function HomePage() {
           </div>
           <div className="relative">
             <MapView
-              listings={LISTINGS}
+              listings={listings}
               onSelect={setSelected}
               activeId={selected?.id}
               className="h-[380px] w-full sm:h-[460px]"
@@ -145,7 +144,7 @@ export default function HomePage() {
             )}
           </div>
           <div className="border-t border-ink-100 bg-paper-50 px-4 py-2.5 text-2xs text-ink-400 sm:px-5">
-            Tap a bubble to zoom in · tap a dot to preview the business · {LISTINGS.length} listings live in this prototype
+            Tap a bubble to zoom in · tap a dot to preview the business · {listings.length} listings live in this prototype
           </div>
         </div>
       </section>
@@ -236,9 +235,9 @@ export default function HomePage() {
               Claiming your Saka listing is free — forever. Verified owners enrich their own
               profile and unlock featured placement when Phase 2 opens.
             </p>
-            <button onClick={claim} className="btn mt-5 w-full bg-jua-400 text-ink-900 hover:bg-jua-300">
+            <Link to="/claim" className="btn mt-5 w-full bg-jua-400 text-ink-900 hover:bg-jua-300">
               Claim your free listing
-            </button>
+            </Link>
           </div>
         </div>
       </section>

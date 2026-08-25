@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CATEGORIES } from '../data/categories'
 import { COUNTIES } from '../data/counties'
-import { Wordmark } from './SiteHeader.jsx'
+import { Wordmark } from './Wordmark.jsx'
 
 export default function SiteFooter() {
   return (

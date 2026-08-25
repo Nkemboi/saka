@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { LayoutGrid, Rows3, SearchX } from 'lucide-react'
-import { LISTINGS } from '../data/listings'
 import { CATEGORIES, categoryById } from '../data/categories'
 import { countyByName } from '../data/counties'
+import { useDirectory } from '../store/DirectoryContext.jsx'
 import { applyFilters, sortListings } from '../lib/search'
 import FilterBar from '../components/FilterBar.jsx'
 import ListingCard from '../components/ListingCard.jsx'
@@ -17,6 +17,7 @@ const SORTS = [
 
 export default function ResultsPage() {
   const [params, setParams] = useSearchParams()
+  const { listings } = useDirectory()
 
   const fromParams = () => ({
     category: params.get('category') || '',
@@ -53,9 +54,9 @@ export default function ResultsPage() {
   }
 
   const results = useMemo(() => {
-    const filtered = applyFilters(LISTINGS, filters)
+    const filtered = applyFilters(listings, filters)
     return sortListings(filtered, sort, filters.q)
-  }, [filters, sort])
+  }, [filters, sort, listings])
 
   const activeBits = [
     filters.category && categoryById(filters.category)?.name,

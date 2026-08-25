@@ -20,7 +20,7 @@ const slugify = (s) =>
 
 // Logo chip palettes (the monogram marks are rendered as SVG so they stay
 // crisp at any size and can invert against light/dark surfaces).
-const CHIP_COLORS = [
+export const CHIP_COLORS = [
   '#14704C', '#C4462B', '#B06A05', '#3B6BB0', '#7E5BD6', '#159A7A',
   '#C24E86', '#5A54D9', '#96622F', '#2F7FA3', '#0D4733', '#7E2818',
 ]

@@ -13,18 +13,23 @@ exactly like the future API response.
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # vitest — 37 tests over phone/hours/colour libs + dataset contract
+npm test         # vitest — 47 tests over phone/hours/colour/claims libs + dataset contract
 npm run build    # production build
 node scripts/qa-shots.mjs   # headless visual QA screenshots → .cache/qa/
 ```
 
-## The three screens
+## The screens
 
 | Screen | Route | Highlights |
 | --- | --- | --- |
 | Landing | `/#/` | clustered Kenya map (CARTO tiles), preview card on marker tap, hero search + Category/County/Town filters (towns depend on county), Featured row, Browse-by-Category grid, county coverage band |
 | Results | `/#/results?category=&county=&town=&q=` | filters persist in the URL, free-text relevance ranking ("Best match"), grid/list toggle, sort options, empty state |
 | Listing detail | `/#/listing/:slug` | tone-aware logo header, verified/featured badges, photo lightbox, WhatsApp CTA (only when `whatsapp && phone`), `tel:` link, open-now hours computed in `Africa/Nairobi`, single-pin map + directions, similar listings |
+| Claim wizard | `/#/claim` · `/#/claim/:slug` | pick business → mock phone-OTP verify (demo SMS bubble) → enrich (description, hours editor, photo picker w/ client-side downscale, logo colour) → submit for review |
+| Owner dashboard | `/#/owner` | mock session, claim status (pending → verified via simulated review, auto-approves after 15 s), edit profile, unclaim, analytics teaser |
+
+Claims persist to `localStorage` and merge over the seed through `DirectoryContext` — the same
+shape a real backend response will slot into.
 
 ## Data model (future-API shaped)
 
@@ -42,11 +47,13 @@ import + claim-flow enrichment later is a one-file change.
 (shared, controlled) · `ListingCard` (grid/list) · `ListingDetail` page · `GallerySection`
 (grid + keyboard lightbox) · `WhatsAppButton` (wa.me deep link w/ prefilled Swahili greeting) ·
 `BrandMark` (SVG monogram; tone flips via `readableTone()` against the surface it sits on,
-measured from the DOM when no surface is passed) · `ClaimContext` (Phase-2 "claim" stub).
+measured from the DOM when no surface is passed) · claim kit: `OtpStep`, `HoursEditor`,
+`PhotoPicker` · `store/DirectoryContext` (seed + overlays + claims, localStorage-persisted).
 
 Libs with tests: `lib/phone.js` (07xx/01xx/020 → `254…` MSISDN, `wa.me`, `tel:`),
 `lib/time.js` (overnight + 24h ranges, Nairobi timezone), `lib/color.js` (WCAG luminance),
-`lib/search.js` (tokenised relevance scoring + filters + sorts).
+`lib/search.js` (tokenised relevance scoring + filters + sorts), `lib/claims.js`
+(merge/settle/validate for the claim lifecycle).
 
 ## Design
 
@@ -57,5 +64,5 @@ businesses and hours in the data.
 
 ## Out of scope (by design)
 
-Auth/claim flow (stubbed with a "Phase 2" dialog), payments, Google Places integration,
-admin/moderation. Routing uses `HashRouter` so deep links survive any static host/proxy.
+Payments, Google Places integration, admin/moderation (the demo review queue stands in),
+real SMS. Routing uses `HashRouter` so deep links survive any static host/proxy.

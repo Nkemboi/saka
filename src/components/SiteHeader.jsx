@@ -1,27 +1,9 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, Store, X } from 'lucide-react'
-import { useClaim } from './ClaimContext.jsx'
-
-export function Wordmark({ tone = 'dark' }) {
-  const fg = tone === 'dark' ? 'text-ink-900' : 'text-paper'
-  return (
-    <span className={`inline-flex items-center gap-2 ${fg}`}>
-      <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#0E1A16" />
-        <circle cx="30" cy="32" r="14" fill="none" stroke="#1F8A5F" strokeWidth="6" />
-        <line x1="40" y1="42" x2="50" y2="52" stroke="#F2A20C" strokeWidth="6" strokeLinecap="round" />
-        <circle cx="30" cy="32" r="4" fill="#C4462B" />
-      </svg>
-      <span className="font-display text-xl font-bold tracking-tightest">
-        saka<span className="text-shamba-600">.ke</span>
-      </span>
-    </span>
-  )
-}
+import { Menu, Store, UserRound, X } from 'lucide-react'
+import { Wordmark } from './Wordmark.jsx'
 
 export default function SiteHeader() {
-  const claim = useClaim()
   const [open, setOpen] = useState(false)
   const navCls = ({ isActive }) =>
     `rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
@@ -40,11 +22,14 @@ export default function SiteHeader() {
           <NavLink to="/results" className={navCls}>
             All listings
           </NavLink>
+          <NavLink to="/owner" className={navCls}>
+            For owners
+          </NavLink>
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={claim} className="btn-primary hidden sm:inline-flex">
+          <Link to="/claim" className="btn-primary hidden sm:inline-flex">
             <Store className="h-4 w-4" /> Claim your business
-          </button>
+          </Link>
           <button
             className="rounded-lg border border-ink-200 p-2 text-ink-700 md:hidden"
             onClick={() => setOpen((v) => !v)}
@@ -62,15 +47,12 @@ export default function SiteHeader() {
           <Link to="/results" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-800 hover:bg-ink-50">
             All listings
           </Link>
-          <button
-            onClick={() => {
-              setOpen(false)
-              claim()
-            }}
-            className="btn-primary mt-2 w-full"
-          >
+          <Link to="/owner" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-800 hover:bg-ink-50">
+            <UserRound className="mr-1.5 inline h-4 w-4" /> For owners
+          </Link>
+          <Link to="/claim" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
             <Store className="h-4 w-4" /> Claim your business
-          </button>
+          </Link>
         </nav>
       )}
     </header>

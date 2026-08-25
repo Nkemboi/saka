@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { ClaimProvider } from './components/ClaimContext.jsx'
+import { DirectoryProvider } from './store/DirectoryContext.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
 import HomePage from './pages/HomePage.jsx'
 import ResultsPage from './pages/ResultsPage.jsx'
 import ListingPage from './pages/ListingPage.jsx'
+import ClaimPage from './pages/ClaimPage.jsx'
+import OwnerPage from './pages/OwnerPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function ScrollToTop() {
@@ -18,7 +20,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <ClaimProvider>
+    <DirectoryProvider>
       <ScrollToTop />
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
@@ -27,11 +29,14 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/results" element={<ResultsPage />} />
             <Route path="/listing/:slug" element={<ListingPage />} />
+            <Route path="/claim" element={<ClaimPage />} />
+            <Route path="/claim/:slug" element={<ClaimPage />} />
+            <Route path="/owner" element={<OwnerPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <SiteFooter />
       </div>
-    </ClaimProvider>
+    </DirectoryProvider>
   )
 }

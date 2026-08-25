@@ -125,3 +125,11 @@ export const CATEGORIES = [
 
 const byId = new Map(CATEGORIES.map((c) => [c.id, c]))
 export const categoryById = (id) => byId.get(id)
+
+// Stock pool for a category — used by the seed galleries and by the
+// claim-flow photo picker ("add from Saka library").
+export const mediaPoolFor = (id) => {
+  const cat = byId.get(id)
+  if (!cat) return []
+  return [1, 2, 3, 4, 5].map((n) => `media/${cat.media}-${n}.jpg`)
+}
