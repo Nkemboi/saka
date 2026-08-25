@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'ss01' on, 'cv05' on;
+  }
+  ::selection {
+    @apply bg-jua-300 text-ink-900;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .container-saka {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shamba-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-shamba-600 text-white shadow-pill hover:bg-shamba-700 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn border border-ink-200 bg-white/70 text-ink-800 hover:border-ink-300 hover:bg-white active:scale-[0.98];
+  }
+  .btn-dark {
+    @apply btn bg-ink-900 text-paper hover:bg-ink-700 active:scale-[0.98];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-2xs font-semibold uppercase tracking-wide;
+  }
+  .field {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-shamba-500 focus:outline-none focus:ring-2 focus:ring-shamba-500/25;
+  }
+  .card-surface {
+    @apply rounded-2xl border border-ink-100 bg-white shadow-card;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Leaflet theming ─────────────────────────────────────────────────── */
+.leaflet-container {
+  font-family: inherit;
+  background: #e5ded0;
+}
+.leaflet-container .leaflet-control-attribution {
+  background: rgba(251, 248, 243, 0.8);
+  color: #5e8175;
+  font-size: 9px;
+  backdrop-filter: blur(4px);
+}
+.leaflet-control-zoom a {
+  color: #0e1a16 !important;
+  border-color: #e2eae6 !important;
+}
+
+/* single listing dot */
+.sk-marker {
+  background: transparent;
+  border: none;
+}
+.sk-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--c, #14704c);
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 5px rgba(14, 26, 22, 0.45);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.sk-marker:hover .sk-dot {
+  transform: scale(1.25);
+}
+.sk-marker.is-active .sk-dot {
+  transform: scale(1.55);
+  border-color: #f2a20c;
+}
+
+/* cluster bubbles */
+.sk-cluster-wrap {
+  background: transparent;
+  border: none;
+}
+.sk-cluster {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, #1f8a5f, #105a3e 72%);
+  color: #fdfcf9;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(14, 26, 22, 0.4);
+  transition: transform 0.15s ease;
+}
+.sk-cluster:hover {
+  transform: scale(1.08);
+}
+.sk-cluster.is-many {
+  background: radial-gradient(circle at 32% 30%, #d98a06, #874e09 72%);
+}
+
+/* hero texture */
+.texture-hero {
+  background-color: #0e1a16;
+  background-image:
+    radial-gradient(1100px 480px at 85% -10%, rgba(31, 138, 95, 0.28), transparent 60%),
+    radial-gradient(700px 380px at 8% 108%, rgba(196, 70, 43, 0.22), transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+.texture-band {
+  background-color: #0e1a16;
+  background-image:
+    radial-gradient(900px 300px at 15% 0%, rgba(31, 138, 95, 0.25), transparent 60%),
+    radial-gradient(700px 300px at 90% 100%, rgba(242, 162, 12, 0.16), transparent 60%);
+}

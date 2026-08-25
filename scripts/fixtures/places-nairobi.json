@@ -1,0 +1,215 @@
+{
+  "note": "Captured-shape fixture mirroring Google Places Text Search responses (results[] per query batch). Used for dry-run imports without an API key.",
+  "batches": [
+    {
+      "county": "Nairobi",
+      "town": "Westlands",
+      "results": [
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample001",
+          "name": "Jua Breakfast Bar",
+          "formatted_address": "Woodvale Grove, Westlands, Nairobi, Kenya",
+          "geometry": { "location": { "lat": -1.26612, "lng": 36.80871 } },
+          "international_phone_number": "+254 711 402 210",
+          "rating": 4.6,
+          "user_ratings_total": 189,
+          "types": ["cafe", "food", "point_of_interest", "establishment"],
+          "opening_hours": {
+            "periods": [
+              { "open": { "day": 0, "time": "0700" }, "close": { "day": 0, "time": "1900" } },
+              { "open": { "day": 1, "time": "0700" }, "close": { "day": 1, "time": "1900" } },
+              { "open": { "day": 2, "time": "0700" }, "close": { "day": 2, "time": "1900" } },
+              { "open": { "day": 3, "time": "0700" }, "close": { "day": 3, "time": "1900" } },
+              { "open": { "day": 4, "time": "0700" }, "close": { "day": 4, "time": "1900" } },
+              { "open": { "day": 5, "time": "0700" }, "close": { "day": 5, "time": "1900" } },
+              { "open": { "day": 6, "time": "0700" }, "close": { "day": 6, "time": "1900" } }
+            ]
+          },
+          "photos": [
+            { "photo_reference": "ATplDJYsample001a", "width": 4032, "height": 3024 },
+            { "photo_reference": "ATplDJYsample001b", "width": 4032, "height": 3024 },
+            { "photo_reference": "ATplDJYsample001c", "width": 3024, "height": 4032 }
+          ]
+        },
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample002",
+          "name": "Pesa Express Auto Clinic",
+          "formatted_address": "Muthangari Drive, Westlands, Nairobi, Kenya",
+          "geometry": { "location": { "lat": -1.26489, "lng": 36.81034 } },
+          "international_phone_number": "+254 728 903 441",
+          "rating": 4.4,
+          "user_ratings_total": 96,
+          "types": ["car_repair", "point_of_interest", "establishment"],
+          "opening_hours": {
+            "periods": [
+              { "open": { "day": 1, "time": "0800" }, "close": { "day": 1, "time": "1730" } },
+              { "open": { "day": 2, "time": "0800" }, "close": { "day": 2, "time": "1730" } },
+              { "open": { "day": 3, "time": "0800" }, "close": { "day": 3, "time": "1730" } },
+              { "open": { "day": 4, "time": "0800" }, "close": { "day": 4, "time": "1730" } },
+              { "open": { "day": 5, "time": "0800" }, "close": { "day": 5, "time": "1730" } },
+              { "open": { "day": 6, "time": "0800" }, "close": { "day": 6, "time": "1400" } }
+            ]
+          },
+          "photos": [
+            { "photo_reference": "ATplDJYsample002a", "width": 4000, "height": 3000 },
+            { "photo_reference": "ATplDJYsample002b", "width": 4000, "height": 3000 },
+            { "photo_reference": "ATplDJYsample002c", "width": 4000, "height": 3000 }
+          ]
+        }
+      ]
+    },
+    {
+      "county": "Nairobi",
+      "town": "CBD",
+      "results": [
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample003",
+          "name": "Safari Sana Lodge",
+          "formatted_address": "Haile Selassie Avenue, Nairobi CBD, Kenya",
+          "geometry": { "location": { "lat": -1.28462, "lng": 36.82011 } },
+          "international_phone_number": "+254 722 610 084",
+          "rating": 4.2,
+          "user_ratings_total": 412,
+          "types": ["lodging", "point_of_interest", "establishment"],
+          "opening_hours": {
+            "periods": [{ "open": { "day": 0, "time": "0000" }, "close": { "day": 0, "time": "0000" } }]
+          },
+          "photos": [
+            { "photo_reference": "ATplDJYsample003a", "width": 4032, "height": 3024 },
+            { "photo_reference": "ATplDJYsample003b", "width": 4032, "height": 3024 },
+            { "photo_reference": "ATplDJYsample003c", "width": 4032, "height": 3024 }
+          ]
+        },
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample004",
+          "name": "Nairobi Code School",
+          "formatted_address": "Monrovia Street, Nairobi CBD, Kenya",
+          "geometry": { "location": { "lat": -1.28705, "lng": 36.81552 } },
+          "international_phone_number": "020 800 4412",
+          "rating": 4.7,
+          "user_ratings_total": 58,
+          "types": ["school", "point_of_interest", "establishment"],
+          "opening_hours": {
+            "periods": [
+              { "open": { "day": 1, "time": "0800" }, "close": { "day": 1, "time": "1700" } },
+              { "open": { "day": 2, "time": "0800" }, "close": { "day": 2, "time": "1700" } },
+              { "open": { "day": 3, "time": "0800" }, "close": { "day": 3, "time": "1700" } },
+              { "open": { "day": 4, "time": "0800" }, "close": { "day": 4, "time": "1700" } },
+              { "open": { "day": 5, "time": "0800" }, "close": { "day": 5, "time": "1700" } }
+            ]
+          },
+          "photos": [
+            { "photo_reference": "ATplDJYsample004a", "width": 4000, "height": 3000 },
+            { "photo_reference": "ATplDJYsample004b", "width": 4000, "height": 3000 },
+            { "photo_reference": "ATplDJYsample004c", "width": 4000, "height": 3000 }
+          ]
+        }
+      ]
+    },
+    {
+      "county": "Nairobi",
+      "town": "Kilimani",
+      "results": [
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample005",
+          "name": "Kilimani Greens Grocers",
+          "formatted_address": "Yaya Centre, Argwings Kodhek Road, Kilimani, Kenya",
+          "geometry": { "location": { "lat": -1.29318, "lng": 36.78522 } },
+          "types": ["store", "food", "point_of_interest", "establishment"],
+          "photos": [
+            { "photo_reference": "ATplDJYsample005a", "width": 3024, "height": 4032 },
+            { "photo_reference": "ATplDJYsample005b", "width": 3024, "height": 4032 },
+            { "photo_reference": "ATplDJYsample005c", "width": 3024, "height": 4032 }
+          ]
+        },
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample006",
+          "name": "Talia Hair & Beauty",
+          "formatted_address": "Adlife Plaza, Wood Avenue, Kilimani, Kenya",
+          "geometry": { "location": { "lat": -1.29102, "lng": 36.78719 } },
+          "international_phone_number": "+254 720 118 902",
+          "rating": 4.8,
+          "user_ratings_total": 143,
+          "types": ["beauty_salon", "hair_care", "point_of_interest", "establishment"],
+          "opening_hours": {
+            "periods": [
+              { "open": { "day": 1, "time": "0900" }, "close": { "day": 1, "time": "1900" } },
+              { "open": { "day": 2, "time": "0900" }, "close": { "day": 2, "time": "1900" } },
+              { "open": { "day": 3, "time": "0900" }, "close": { "day": 3, "time": "1900" } },
+              { "open": { "day": 4, "time": "0900" }, "close": { "day": 4, "time": "1900" } },
+              { "open": { "day": 5, "time": "0900" }, "close": { "day": 5, "time": "1900" } },
+              { "open": { "day": 6, "time": "0900" }, "close": { "day": 6, "time": "1900" } }
+            ]
+          },
+          "photos": [
+            { "photo_reference": "ATplDJYsample006a", "width": 3000, "height": 4000 },
+            { "photo_reference": "ATplDJYsample006b", "width": 3000, "height": 4000 },
+            { "photo_reference": "ATplDJYsample006c", "width": 3000, "height": 4000 }
+          ]
+        }
+      ]
+    },
+    {
+      "county": "Nairobi",
+      "town": "Embakasi",
+      "results": [
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample007",
+          "name": "Mashinani Hardware",
+          "formatted_address": "Enterprise Road, Embakasi, Nairobi, Kenya",
+          "geometry": { "location": { "lat": -1.31507, "lng": 36.87221 } },
+          "international_phone_number": "+254 733 402 918",
+          "rating": 4.1,
+          "user_ratings_total": 67,
+          "types": ["hardware_store", "home_goods_store", "point_of_interest", "establishment"],
+          "opening_hours": {
+            "periods": [
+              { "open": { "day": 1, "time": "0730" }, "close": { "day": 1, "time": "1730" } },
+              { "open": { "day": 2, "time": "0730" }, "close": { "day": 2, "time": "1730" } },
+              { "open": { "day": 3, "time": "0730" }, "close": { "day": 3, "time": "1730" } },
+              { "open": { "day": 4, "time": "0730" }, "close": { "day": 4, "time": "1730" } },
+              { "open": { "day": 5, "time": "0730" }, "close": { "day": 5, "time": "1730" } },
+              { "open": { "day": 6, "time": "0730" }, "close": { "day": 6, "time": "1730" } }
+            ]
+          },
+          "photos": [
+            { "photo_reference": "ATplDJYsample007a", "width": 4000, "height": 3000 },
+            { "photo_reference": "ATplDJYsample007b", "width": 4000, "height": 3000 },
+            { "photo_reference": "ATplDJYsample007c", "width": 4000, "height": 3000 }
+          ]
+        }
+      ]
+    },
+    {
+      "county": "Nairobi",
+      "town": "Kileleshwa",
+      "results": [
+        {
+          "place_id": "ChIJfix1a_WKLg0Rsample008",
+          "name": "Lake View Family Doctors",
+          "formatted_address": "Hospital Road, Kileleshwa, Nairobi, Kenya",
+          "geometry": { "location": { "lat": -1.28233, "lng": 36.78611 } },
+          "international_phone_number": "+254 709 220 314",
+          "rating": 4.5,
+          "user_ratings_total": 231,
+          "types": ["doctor", "health", "point_of_interest", "establishment"],
+          "opening_hours": {
+            "periods": [
+              { "open": { "day": 1, "time": "0800" }, "close": { "day": 1, "time": "2000" } },
+              { "open": { "day": 2, "time": "0800" }, "close": { "day": 2, "time": "2000" } },
+              { "open": { "day": 3, "time": "0800" }, "close": { "day": 3, "time": "2000" } },
+              { "open": { "day": 4, "time": "0800" }, "close": { "day": 4, "time": "2000" } },
+              { "open": { "day": 5, "time": "0800" }, "close": { "day": 5, "time": "2000" } },
+              { "open": { "day": 6, "time": "0900" }, "close": { "day": 6, "time": "1300" } }
+            ]
+          },
+          "photos": [
+            { "photo_reference": "ATplDJYsample008a", "width": 4032, "height": 3024 },
+            { "photo_reference": "ATplDJYsample008b", "width": 4032, "height": 3024 },
+            { "photo_reference": "ATplDJYsample008c", "width": 4032, "height": 3024 }
+          ]
+        }
+      ]
+    }
+  ]
+}
